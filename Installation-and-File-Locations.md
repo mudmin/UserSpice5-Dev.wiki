@@ -8,7 +8,7 @@ However, this is completely configurable during installation.
 
 Directories for UserSpice:
 * UserSpice Root Directory (see [US_ROOT_DIR Constant](Constants#us-root-dir))
- * FILE: [z_us_root.php](Files-And-Directories#z_us_root)
+ * FILE: [z_us_root.php](Files-And-Directories#z_us_root_php)
  * FILES: admin.php, admin_user.php, admin_users.php, admin_group.php, admin_groups.php, etc. (see [Pages](Files-And-Directories#pages))
  * DIRECTORY: [core/](Files-And-Directories#core-dir)
     If at all possible you should avoid making changes to directories and folders within the core/ directory. If you make changes then any future updates of UserSpice will become very problematic for you.
