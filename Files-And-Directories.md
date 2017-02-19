@@ -15,6 +15,6 @@ If you wish to make changes to UserSpice you should make it within the directori
 
 Typically this is done by copying a given file from `users/core/` under the same path & filename in `users/local/` and making your changes in this copy. Thus if you wanted to make a change to `users/core/forms/admin_users.php` you would copy that file to `users/local/forms/admin_users.php` and then make your changes to the copied file. UserSpice automatically detects the your locally modified copy and uses it instead of the core file.
 
-In the special cases of `users/core/classes` these files already exist in `local/core/classes` with appropriate inheritance set up. To modify something you will edit the existing copies in `local/core/classes` and make the desired changes there.
+In the special case of changes to the files within the directory `users/core/classes` you will find that these files already exist in `local/core/classes` with appropriate inheritance set up. To modify something you will edit the existing copies in `local/core/classes` and make the desired changes there.
 
 
