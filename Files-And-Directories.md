@@ -4,6 +4,26 @@
 
 
 
+\\
+
+\\
+
+\\
+
+\\
+
+
+
+
+
+
+
+
+
+
+
+
+<a name="foo"></a> this is foo
 
 
 
@@ -20,24 +40,7 @@
 
 
 
-[[#foo]] this is foo
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-[[#bar]] this is bar
+<a name="bar"></a> this is bar
