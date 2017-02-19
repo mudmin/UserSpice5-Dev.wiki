@@ -11,6 +11,10 @@ These constants are determined at installation time and this file is dynamically
 # Directory "users/core/"
 Making changes to any files or directories in or under the `users/core/` directory is strongly discouraged. Nearly any changes desired can be made in the `local/` directory instead and when done in that way will not be over-written when installing upgrades to UserSpice.
 # Directory "users/local/"
-If you wish to make changes to UserSpice you should make it within the directories and files under `users/local/`.
+If you wish to make changes to UserSpice you should make it within the directories and files under `users/local/`. 
+
+Typically this is done by copying a given file from `users/core/` under the same path & filename in `users/local/` and making your changes in this copy. Thus if you wanted to make a change to `users/core/forms/admin_users.php` you would copy that file to `users/local/forms/admin_users.php` and then make your changes to the copied file. UserSpice automatically detects the your locally modified copy and uses it instead of the core file.
+
+In the special cases of `users/core/classes` these files already exist in `local/core/classes` with appropriate inheritance set up. To modify something you will edit the existing copies in `local/core/classes` and make the desired changes there.
 
 
