@@ -8,6 +8,6 @@ There are several "states" that you can respond to using this:
 
 * Login (what happens after the user logs in)
 * Logout (what happens after the user logs out)
-* NoLogin (the user tried to access a page that requires a login but they were not logged in)
+* DenyNoLogin (the user tried to access a page that requires a login but they were not logged in)
 * DenyNoPerm (the user tried to access a page that requires a certain login; they were logged in but they don't have permission to access that page)
 * Blocked (the user has been blocked and therefore cannot access any pages)
