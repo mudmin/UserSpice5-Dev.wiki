@@ -2,7 +2,7 @@ A form can be thought of as a group of fields. To extend that definition, one fo
 
 But to do this you have to define the form properly.
 
-To show you how to define a form we will start with a very simple form, containing just a "name" text field and a "save" button. You will need to make sure you have followed a few simple instructions to [create a new non-UserSpice page](set up non-UserSpice pages) on your own system, but once you have created the file put this code into it:
+To show you how to define a form we will start with a very simple form, containing just a "name" text field and a "save" button. You will need to make sure you have followed a few simple instructions to [create a new non-UserSpice page](set up non-UserSpice pages) on your own system (instead of `myapp/mypage.php` you will call it `tutorial/tutor1.php`), but once you have created the `tutorial/tutor1.php` file put this code into it:
 
     <?php
     $myForm = new Form ([
@@ -11,7 +11,9 @@ To show you how to define a form we will start with a very simple form, containi
     ]);
     echo $myForm->getHTML();
 
-Now this is an overly simplistic example (it contains no validation, it does nothing with the data, etc.) but it shows you how the most simple form can be defined.
+Now this is an overly simplistic example (it contains no validation, it does nothing with the data, etc.) but it shows you how the most simple form can be defined. If you load that page (in your browser open up `www.example.com/tutorial/tutor1.php`) and you will see something like this:
+
+
 
 If you want to make it more useful you might want to save the ID of the record in a hidden field and load the data from the database and do something with the entered data when the user presses save.  Here's a slightly more involved example:
 
