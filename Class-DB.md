@@ -12,9 +12,9 @@ The following methods are available:
 * `DB::query($sql, $bindvals=[])` 
  * Provide an interface to execute an arbitrary SQL command
  * Function Arguments:
-  * `$sql` is the string containing the SQL command to be executed
-  * `$bindvals` (optional) is an array of values which will be bound to the query through any `:val` or `?` placeholders found in `$sql`
-   * *It is beyond the scope of this help document to teach secure SQL usage, but values (especially when provided by a user) should* **always** *be put in SQL by means of placeholders and bound values rather than being placed directly in the SQL query string*
+    * `$sql` is the string containing the SQL command to be executed
+    * `$bindvals` (optional) is an array of values which will be bound to the query through any `:val` or `?` placeholders found in `$sql`
+       * *It is beyond the scope of this help document to teach secure SQL usage, but values (especially when provided by a user) should* **always** *be put in SQL by means of placeholders and bound values rather than being placed directly in the SQL query string*
  * Return value: always an object of class `DB`
  * Typical usage:  
     `$foo = $db->query("SELECT * FROM foo LEFT JOIN bar WHERE foo.a = bar.b");`  
