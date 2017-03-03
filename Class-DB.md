@@ -25,19 +25,19 @@ The following methods are available:
 * `DB::queryAll($table,$where=[], $orderBy=null, $bindvals=[])`
  * a shortcut to simple `"SELECT * FROM single-table ...` types of queries
  * Function Arguments:
-  * `$table` is the name of the table and is required
-  * `$where` can be either a string (in which case it is inserted directly into the SQL verbatim) or an array of 3 elements (in which case the elements correspond to  
+    * `$table` is the name of the table and is required
+    * `$where` can be either a string (in which case it is inserted directly into the SQL verbatim) or an array of 3 elements (in which case the elements correspond to  
     `[0=>'a', 1=>'!=', 2=>578]`  
     to create the SQL WHERE condition  
     `a != 578`)
-  * `$orderBy` is an array of field names
-  * `$bindvals` is an array of values which will be bound to the query through any `:val` or `?` placeholders
+    * `$orderBy` is an array of field names
+    * `$bindvals` is an array of values which will be bound to the query through any `:val` or `?` placeholders
  * Return value: always an object of class `DB`
+    * This facilitates chaining, but requires explicit checking of the `DB::error()` to respond properly to error conditions -- see explanation under `DB::findAll()` for more details.
  * Typical usage:  
     `$fooQ = $db->queryAll("foo", ['a', '!=', '?'], ['a', 'b'], [578]);`  
     // corresponds to this call to `DB::query()`:  
     `$fooQ = $db->query("SELECT * FROM foo WHERE a != ? ORDER BY a, b", [578]);`  
- * `queryAll()` always returns an object of the class `DB`. This facilitates chaining, but requires explicit checking of the `DB::error()` to respond properly to error conditions
 * `DB::findAll()`
  * `findAll` is identical to `queryAll` (above) except if an error occurs `findAll()` returns `false` rather than an object of class `DB`. This inhibits chaining such as this code with `queryAll()`:  
     `foreach ($db->queryAll(...)->results() as $x) {`  
@@ -93,20 +93,49 @@ The following methods are available:
     `$db->update('foo', $id, $fields);`  
  * Values are securely bound
 * `DB::results()`
+ * After a data retrieving query (something resulting an a `SELECT ...` SQL command) the results of that query (all rows) are fetched  by using the `DB::results()` method
  * Typical usage:  
+    `foreach ($db->queryAll('foo')->results() as $row) {`  
+    `  // do stuff with $row->id and $row->other_column`  
+    `}`  
+ * Or:  
+    `if ($fooQ = $db->findAll('foo')) {`  
+    `    foreach ($fooQ->results() as $row) {`  
+    `        // do stuff with $row->id and etc`  
+    `    }`  
+    `}`  
 * `DB::first()`
+ * Similar to `DB::results()` except only fetch the first row instead of fetching all rows.
  * Typical usage:  
+    `if ($fooQ = $db->findAll('foo', 'name = ?', ['Sally'])) {`  
+    `    $fooR = $fooQ->first();`  
+    `    echo "id for the first Sally is ".fooR->id."<br />\n";`  
+    `}`  
 * `DB::found()`
- * Typical usage:  
+ * After a query this method will return true (non-zero value) or false (zero) depending on whether any rows were found or affected (it is actually an alias for `DB::count()`)
 * `DB::count()`
+ * After a data retrieving query (something resulting an a `SELECT ...` SQL command) this method will return the number of rows found or affected
  * Typical usage:  
 * `DB::error()`
+ * This method returns false if the most recent database action has resulted in no errors, or a 3-element array containing the resulting error information (see `PDOStatement::errInfo()` in the PHP documentation) if an error occurred
  * Typical usage:  
+    `if ($err = $fooQ->error()) {`  
+    `  echo "Oops - error!<br />\n";`  
+    `  echo "ANSI SQL error code: ".$err[0]."<br />\n";`  
+    `  echo "driver specific error code: ".$err[1]."<br />\n";`  
+    `  echo "driver specific error message (string): ".$err[2]."<br />\n";`  
+    `}`  
 * `DB::errorString()`
  * Typical usage:  
+    `if ($fooQ->error()) {`  
+    `  echo "Oops - ERROR: ".$fooQ->errorString()."!<br />\n";`  
+    `}`  
 * `DB::lastId()`
+ * After an SQL `INSERT ...` command this method returns the value of the ID generated
  * Typical usage:  
+    `$fields = ['colx'=>'valuex', 'coly'=>27];`  
+    `$db->insert('foo', $fields);`  
+    `$just_generated_id = $db->lastId();`  
+    `// now I can use the ID auto-generated in my code`  
 * `DB::getQueryCount()`
- * Typical usage:  
-* `DB::getAttribute()`
- * Typical usage:  
+ * Return the number of queries we have made against the database during this session (as we loaded this page)
