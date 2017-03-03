@@ -12,7 +12,7 @@ The `Forms` class is used with this syntax:
 
 There are 2 arrays passed as arguments to the constructor, both optional. 
 
-1. The first is an array of any of the following:
+ARGUMENT 1. The first is an array of any of the following:
 * HTML code
 * nested Form elements (FormTab, FormCol, FormRow, FormPanel, FormWell, etc.)
  * these form classes can then contain any of these 3 types along with the options below
@@ -20,7 +20,7 @@ There are 2 arrays passed as arguments to the constructor, both optional.
 
 These 3 types of elements can be intermixed in any order and nested Form elements can contain any of the 3 types of elements in a recursive fashion.
 
-2. The second argument is an array of options
+ARGUMENT 2. The second argument is an array of options
 
 Valid options for a form include the following:
 * 'titletoken' or 'title_lang' - a token to be passed to `lang()` to set the title of the form
