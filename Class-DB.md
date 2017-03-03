@@ -23,6 +23,10 @@ The following methods are available:
  * `$orderBy` is an array of field names
  * `$bindvals` is an array of values which will be bound to the query through any `:val` or `?` placeholders
    * *It is beyond the scope of this help document to teach secure SQL usage, but values (especially when provided by a user) should* **always** *be implemented by placeholders and bound values rather than being placed directly in the SQL query string*
+ * Typical usage:  
+    `$fooQ = $db->queryAll("foo", ['a', '!=', '?'], ['a', 'b'], [578]);`  
+    // corresponds to this call to `DB::query()`:  
+    `$db->query("SELECT * FROM foo WHERE a != ? ORDER BY a, b", [578]);`  
 * `DB::findAll()`
 * `DB::queryById()`
 * `DB::findById()`
