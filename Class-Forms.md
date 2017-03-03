@@ -2,11 +2,10 @@ A form can be thought of as a group of fields. To extend that definition, one fo
 
 But to do this you have to define the form properly.
 
-To show you how to define a form we will start with a very simple form, containing just a "name" text field and a "save" button.
+To show you how to define a form we will start with a very simple form, containing just a "name" text field and a "save" button. You will need to make sure you have followed a few simple instructions to [set up non-us pages](create a new non-UserSpice page) on your own system, but once you have created the file put this code into it:
 
     <?php
     $myForm = new Form ([
-        'id' => new FormField_Hidden,
         'name' => new FormField_Text,
         'save' => new FormField_ButtonSubmit,
     ]);
