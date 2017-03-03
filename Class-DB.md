@@ -30,7 +30,7 @@ The following methods are available:
     `[0=>'a', 1=>'!=', 2=>578]`  
     to create the SQL WHERE condition  
     `a != 578`)
-    * `$orderBy` is an array of field names
+    * `$orderBy` is an array of field names (or, technically, strings which evaluate to SQL values appropriate to use in the `ORDER BY ...` clause context)
     * `$bindvals` is an array of values which will be bound to the query through any `:val` or `?` placeholders
  * Return value: always an object of class `DB`
     * This facilitates chaining, but requires explicit checking of the `DB::error()` to respond properly to error conditions -- see explanation under `DB::findAll()` for more details.
@@ -39,11 +39,11 @@ The following methods are available:
     // corresponds to this call to `DB::query()`:  
     `$fooQ = $db->query("SELECT * FROM foo WHERE a != ? ORDER BY a, b", [578]);`  
 * `DB::findAll()`
- * `findAll` is identical to `queryAll` (above) except if an error occurs `findAll()` returns `false` rather than an object of class `DB`. This inhibits chaining such as this code with `queryAll()`:  
+ * `findAll` is identical to `queryAll` (above) except if an error occurs `findAll()` returns `false` rather than an object of class `DB`. This inconsistent return value inhibits object chaining as seen in this code (object chaining is possible in this example because we are using `queryAll()` instead of `findAll()`):  
     `foreach ($db->queryAll(...)->results() as $x) {`  
     `  ...`  
     `}`  
-    But the `findAll()` return value (false on error) provides for a more implicit type of error checking such as this code:  
+    But the `findAll()` return value (false on error, object on non-error) provides for a more implicit type of error checking such as this code:  
     `if ($db->findAll(...)) {`  
     `  ...`  
     `}`  
