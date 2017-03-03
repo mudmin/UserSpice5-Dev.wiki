@@ -13,7 +13,26 @@ To show you how to define a form we will start with a very simple form, containi
 
 Now this is an overly simplistic example (it contains no validation, it does nothing with the data, etc.) but it shows you how the most simple form can be defined. If you load that page (in your browser open up `www.example.com/tutorial/tutor1.php`) and you will see something like this:
 
+![Screenshot tutor1.php](http://imgur.com/a/s7sxV)
 
+As you can see, there is no label for either the text field or the button, but it is a valid form.
+
+Let's pretty it up a bit by defining some display values for the fields (this is `tutorial/tutor2.php`):
+
+    <?php
+    $myForm = new Form ([
+        'name' => new FormField_Text([
+            'display' => 'Name:',
+        ]),
+        'save' => new FormField_ButtonSubmit([
+            'display' => 'Save',
+        ]),
+    ]);
+    echo $myForm->getHTML();
+
+Now it looks like this:
+
+![Tutorial/tutor2.php screenshot](http://imgur.com/a/DOCfl)
 
 If you want to make it more useful you might want to save the ID of the record in a hidden field and load the data from the database and do something with the entered data when the user presses save.  Here's a slightly more involved example:
 
