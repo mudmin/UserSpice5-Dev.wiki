@@ -8,7 +8,7 @@ The following methods are available:
     `$db = DB::instance();`  
     // now you can use the `$db` variable containing an object of the `DB` class
 * `DB::query()` - provide an interface to execute any arbitrary SQL on the database
- * Typical usage:
+ * Typical usage:  
     `$foo = $db->query("SELECT * FROM foo WHERE a = b AND c != d ORDER by a, b");`  
     `// now $foo->first() or $foo->results() or $foo->error() or etc are used - see below`  
     `$db->query("DELETE FROM foo WHERE a = ?", [27]);`  
