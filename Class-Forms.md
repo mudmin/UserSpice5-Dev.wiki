@@ -1,0 +1,34 @@
+A form can be thought of as a group of fields. To extend that definition, one form could contain multiple groups of fields in a nested fashion.  The UserSpice class `Form` (and its child classes) implements this type of definition, allowing you to define your form once and automatically get HTML generation, field validation, simple database execution (i.e., saving the values entered in the form) all very simply and in a standard way.
+
+But to do this you have to define the form properly.
+
+To show you how to define a form we will start with a very simple form, containing just a "name" text field and a "save" button.
+
+    <?php
+    $myForm = new Form ([
+        'id' => new FormField_Hidden,
+        'name' => new FormField_Text,
+        'save' => new FormField_ButtonSubmit,
+    ]);
+    echo $myForm->getHTML();
+
+Now this is an overly simplistic example (it contains no validation, it does nothing with the data, etc.) but it shows you how the most simple form can be defined.
+
+If you want to make it more useful you might want to save the ID of the record in a hidden field and load the data from the database and do something with the entered data when the user presses save.  Here's a slightly more involved example:
+
+    <?php
+    $foo_id = $_GET['id'];
+    $db = DB::getInstance();
+    $fooData = $db->queryById('foo', $foo_id)->first();
+    $myForm = new Form ([
+        'id' => new FormField_Hidden,
+        'name' => new FormField_Text,
+        'save' => new FormField_ButtonSubmit,
+    ], [
+        'data' => $fooData,
+    ]);
+    if (input::exists()) {
+        $myForm->UpdateIfValid(); // don't remember actual name...
+    }
+    echo $myForm->getHTML();
+
