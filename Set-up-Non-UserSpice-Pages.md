@@ -1,4 +1,4 @@
-UserSpice, out of the box, has a lot of functionality built in. But it is not a stand-alone system - it is designed as a tool to help you set up your own web-site or pages without having to worry with the headache of users and groups and page protection and all that. So probably as soon as you have installed UserSpice you are going to want to start creating your own pages.
+UserSpice, out of the box, has a lot of functionality built in. But it is not a stand-alone system - it is designed as a tool to help you set up your own web-site or pages while UserSpice handles the headache of users and groups and page protection and all that. So probably as soon as you have installed UserSpice you are going to want to start creating your own pages - this page describes how to do that.
 
 There are at least 3 ways to go about setting up your non-UserSpice pages. Let's look at them from most preferred to least preferred:
 
