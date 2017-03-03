@@ -13,7 +13,7 @@ To show you how to define a form we will start with a very simple form, containi
 
 Now this is an overly simplistic example (it contains no validation, it does nothing with the data, etc.) but it shows you how the most simple form can be defined. If you load that page (in your browser open up `www.example.com/tutorial/tutor1.php`) and you will see something like this:
 
-[Screenshot tutorial/tutor1.php](http://i.imgur.com/1sku7V3.png)
+![Screenshot tutorial/tutor1.php](http://i.imgur.com/1sku7V3.png)
 
 As you can see, there is no label for either the text field or the button, but it is a valid form.
 
@@ -32,8 +32,7 @@ Let's pretty it up a bit by defining some display values for the fields (this is
 
 Now it looks like this:
 
-
-[Tutorial/tutor2.php screenshot](http://i.imgur.com/8tBRxW8.png)
+![Tutorial/tutor2.php screenshot](http://i.imgur.com/8tBRxW8.png)
 
 If you want to make it more useful you might want to save the ID of the record in a hidden field and load the data from the database and do something with the entered data when the user presses save.  Here's a slightly more involved example:
 
