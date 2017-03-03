@@ -19,10 +19,10 @@ The following methods are available:
  * Typical usage:  
     `$foo = $db->query("SELECT * FROM foo LEFT JOIN bar WHERE foo.a = bar.b");`  
     `$bar = $db->query("SELECT * FROM bar WHERE a = ? AND c != ? ORDER by a, b", ['a', 27]);`  
-    `// now $foo->first() or $foo->results() or etc are used - see below`  
+    `// use $foo->first() or $bar->results() to fetch - see below
     `$db->query("DELETE FROM foo WHERE a = ?", [27]);`  
     `$db->query("INSERT INTO foo (a, b, c) VALUES (?, ?, ?)", ['abc', 2, 'def']);`  
-* `DB::queryAll($table,$where=[], $orderBy=null, $bindvals=[])`
+* `DB::queryAll($table, $where=[], $orderBy=null, $bindvals=[])`
  * a shortcut to simple `"SELECT * FROM single-table ...` types of queries
  * Function Arguments:
     * `$table` is the name of the table and is required
@@ -47,10 +47,11 @@ The following methods are available:
     `if ($db->findAll(...)) {`  
     `  ...`  
     `}`  
-    Use whichever method fits your preferred style of coding.
+    Use whichever method (`queryAll()` or `findAll()`) fits your preferred style of coding.
  * Return value: if the query was successful, returns an object of class `DB`; if an error occurred, returns `false`
 * `DB::queryById($table, $id)`
- * This is a shortcut to an SQL query `$db->query("SELECT * FROM foo WHERE id = ?", [$id]);`
+ * This is a shortcut to an SQL query such as this:  
+    `$db->query("SELECT * FROM foo WHERE id = ?", [$id]);`  
  * Typical usage:  
     `$id = $_GET['id'];`  
     `$fooR = $db->queryById("foo", $id);`  
