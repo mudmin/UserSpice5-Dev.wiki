@@ -6,7 +6,7 @@ Although 25 lines is not unbearable (without the UserSpice classes it would prob
 * `'AutoShow'=>true` - automatically display the form after the `Form` object is constructed (no more need to `echo $myForm->getHTML() explicitly)
 * `'default`=>'all'` - this turns on all of the AutoX settings above and also calculates a rough approximation of the form fields you wish to use (based on the columns in the database for the specified `'table'`) so you don't have to specify them at all
  * since usually people don't want to see the ID, this field is automatically excluded in the output of the form.
-* `'ExcludeFields`=['id']` - fields specified in the array (['id'] is the default) will be excluded from the form entirely
+* `'ExcludeFields'=['id']` - fields specified in the array (['id'] is the default) will be excluded from the form entirely
 
 This means that these few lines of code are a fully functional database form, missing only the pretty formatting and the validation that could have been defined. But it makes for a great way of scaffolding your tables while you are in the process of developing.
 
