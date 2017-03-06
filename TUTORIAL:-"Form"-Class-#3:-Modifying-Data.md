@@ -143,4 +143,4 @@ If there is a legitimate id value in `$fooId`then we do the same $myForm->update
 Now, whether we got it from `?id=n` (updating a record) or whether we got it from the return value of `insertIfValid()` we now have a legitimate `$fooId` and can look it up using `$db->queryById(...)->first()` and set the values.
 
 Other than field validation this is actually a useful form at this point!  So let's go to the next page and check out how to do field validation using UserSpice classes:  
-[[TUTORIAL: "Form" Class #4: Validating Data
+[[TUTORIAL: "Form" Class #4: Validating Data]]
