@@ -6,5 +6,6 @@ UserSpice provides the `Validate` class and you should understand it well before
 * [Validation Tutorial](TUTORIAL "Validate" Class %231 - Introduction)
 * [Validation Tutorial](TUTORIAL Validate Class #1 - Introduction)
 * [Validation Tutorial](TUTORIAL Validate Class %231 - Introduction)
+* ["Form" Class Tutorial #2](wiki/TUTORIAL: "Form" Class #2 - Validation)
 
 Once you understand the concepts and usage of the `Validate` Class we can explore how this class is integrated into the `Form` Class.
