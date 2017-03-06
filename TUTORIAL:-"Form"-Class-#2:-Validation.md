@@ -10,5 +10,6 @@ UserSpice provides the `Validate` class and you should understand it well before
 * [["Form" Class Tutorial #2|TUTORIAL%3A-"Form"-Class-%232%3A-Validation]] (with % and dash)
 * [["Form" Class Tutorial #2|TUTORIAL:-"Form"-Class-%232:-Validation]] (with colon and dash)
 * [["Form" Class Tutorial #2|TUTORIAL: "Form" Class %232: Validation]] (with colon and dash and space)
+* [["Form" Class Tutorial #2|TUTORIAL: "Form" Class #2: Validation]] (with colon and dash and space and #)
 
 Once you understand the concepts and usage of the `Validate` Class we can explore how this class is integrated into the `Form` Class.
