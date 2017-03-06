@@ -1,29 +1,59 @@
-Viewing data is all well and good, but the power of a database comes when we can make changes to that data.
+Viewing data is all well and good, but the power of a database comes when we can make changes to that data. After all, the "C" and the "U" in "CRUD Forms" stands for "Create" and "Update".
+
+# Updating data in a table
 
 We've already connected our form to the database to read from the `foo` table. Now let's show how we can save the changes made in that form back into the database.
 
 Here's a copy of the code found in `tutorial/form5.php`:
 
-    <?php
-    $fooId = @$_GET['id'];
-    $db = DB::getInstance();
+```php
+<?php
+$fooId = Input::get('id');
+$db = DB::getInstance();
+$fooData = $db->queryById('foo', $fooId)->first();
+$myForm = new Form([
+    'foo' => new FormField_Text,
+    'a' => new FormField_Text,
+    'b' => new FormField_Text,
+    'bool' => new FormField_Checkbox,
+    'save' => new FormField_ButtonSubmit,
+], [
+    'data' => $fooData,
+    'dbtable' => 'foo',
+]);
+if (Input::exists() && Input::get('save')) {
+    $myForm->setNewValues($_POST);
+    $myForm->updateIfValid($fooId, $errors);
     $fooData = $db->queryById('foo', $fooId)->first();
-    $myForm = new Form ([
-        'name' => new FormField_Text,
-        'save' => new FormField_ButtonSubmit,
-    ], [
-        'data' => $fooData,
-        'dbtable' => 'foo', // tell the class the name of the database table to update
-    ]);
-    if (input::exists()) {
-        $myForm->setNewValues($_POST); // load values from $_POST'd data
-        $myForm->updateIfValid($fooId); // update the database with $_POST'd data
-        $fooData = $db->queryById('foo', $fooId)->first();
-        $myForm->setFieldValues($fooData); // reload changed values from database table
-    }
-    echo $myForm->getHTML();
+    $myForm->setFieldValues($fooData); // reload changed values from database table
+}
+echo $myForm->getHTML();
+```
 
 Let's look at the changes, line by line, from `tutorial/form2b.php` to `tutorial/form3a.php` above:
+
+```php
+$fooId = Input::get('id');
+```
+
+This line replaces the line with `@$_GET['id']` with some new "magic" from the `Input.php` class. Functionally the 2 lines are very similar, but using the `Input::get()` does some special filtering of the data received which is important from a security perspective.
+
+```php
+if (Input::exists() && Input::get('save')) {
+    $myForm->setNewValues($_POST);
+    $myForm->updateIfValid($fooId, $errors);
+    $fooData = $db->queryById('foo', $fooId)->first();
+    $myForm->setFieldValues($fooData); // reload changed values from database table
+}
+```
+
+Using the `Input` class again (this time using the `exists()` method) we check to see if there is something in the $_POST variable. Checking the `Input::get('save')` just makes sure that the input we are getting is coming from our save button.
+
+If we have values submitted from the form then we use the `$myForm->setNewValues()` method to tell $myForm about these new values.  Then we use the `$myForm->updateIfValid()` method to actually update the database.
+
+Now the database is updated, but the data for our form was loaded up above, before we saved the new values. Since the `Form` class doesn't know when you want these new values to "become live" you need to tell it. So now we look up the data in the database again (using `$fooData = $db->queryById('foo', $fooId)->first()`) and then load that data into the form again using `$myForm->setFieldValues()` so that the form displayed below will display the newly saved values.
+
+# Inserting new records
 
 However, it's not enough to just update existing data - we need to be able to add new data to our database table. Here's another form definition (you can see it in `tutorial/form3b.php`):
 
