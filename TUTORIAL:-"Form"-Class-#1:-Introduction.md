@@ -26,7 +26,7 @@ As you can see, there are some simple defaults (guesses based on the name of the
 
 Go ahead - try it out on tutorial/form1.php.
 
-Let's pretty it up a bit by defining some display values for the fields (this is `tutorial/form2.php`):
+Let's pretty it up a bit by defining some display values for the fields (this is `tutorial/form1b.php`):
 
     <?php
     $myForm = new Form ([
@@ -41,9 +41,9 @@ Let's pretty it up a bit by defining some display values for the fields (this is
 
 Now it looks like this:
 
-![Tutorial/form2.php screenshot](http://i.imgur.com/5dBaaOJ.png)
+![Tutorial/form1b.php screenshot](http://i.imgur.com/5dBaaOJ.png)
 
-Go ahead and take a look at that on your own web-site using `tutorial/form2.php`.
+Go ahead and take a look at that on your own web-site using `tutorial/form1b.php`.
 
 Now we've displayed a simple form. Let's view some data from the database.
 
