@@ -97,6 +97,8 @@ echo $myForm->getHTML();
 
 Now if there is no value for `?id=n` then a `save` will result in the current data in the form being saved as a new record. If a value is supplied for `?id=n` then that record will be loaded into the form fields and a save will be an update to the existing record.
 
+__NOTE: This would be a good form to look over carefully and perhaps even keep a bookmark to look at it. It has all the needed processing for a normal, single-record form.__
+
 Again, let's look at the changes that we did to make this work:
 
 ```php
