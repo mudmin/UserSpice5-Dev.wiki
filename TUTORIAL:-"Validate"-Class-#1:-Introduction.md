@@ -29,3 +29,10 @@ A typical validation might look like this within an HTML form (as opposed to a f
     </body>
     </html>
 
+{% highlight cpp linenos %}
+class A {
+  void func(double y) {
+    return;
+  }
+}
+{% endhighlight %}
