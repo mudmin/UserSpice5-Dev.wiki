@@ -1,4 +1,6 @@
-Class `Element` is the parent class of both `Form` and `FormField` (with all of their children). Options for `Form` (and children) are set using the 2nd argument of the constructor:
+Class `Element` is the parent class of both `Form` and `FormField` (with all of their children). 
+
+Options for `Form` (and children) are set using the 2nd argument of the constructor:
 
 ```php
 $myForm = new Form([ ...not here... ], [ ...but here... ]);
