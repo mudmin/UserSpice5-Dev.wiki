@@ -8,11 +8,18 @@ There are many classes which extend `FormField`:
 * [[FormField_ButtonSubmit|Class "FormField_ButtonSubmit"]]
 * [[FormField_ButtonDelete|Class "FormField_ButtonDelete"]] - identical in every way to `FormField_ButtonSubmit` except the color is red (technically it uses the bootstrap CSS class "btn-danger")
 * [[FormField_ButtonAnchor|Class "FormField_ButtonAnchor"]]
+ * an additional option is `href` (aliases `dest` and `link`) which gives the destination
 * [[FormField_Checkbox|Class "FormField_Checkbox"]]
 * [[FormField_Radio|Class "FormField_Radio"]] (multi-element)
 * [[FormField_Select|Class "FormField_Select"]] (multi-element)
+ * an additional option is `PlaceholderRow` (alias `Placeholder_Row`) which allows a special option at the top with text such as "Choose from the options below"
+ * an additional option is `IdField` (alias `Id_Field`) which sets the field containing the ID value (normally `id` if your tables use normal conventions - that is the default if it is not set)
 * [[FormField_Table|Class "FormField_Table"]] (multi-element)
+ * an additional option is `td_row` (alias `table_data_row` or `TableDataRow`) which allows you to pass HTML code which will be placed between `<tr>...</tr>` in data rows. Use macros (`{FIELD_NAME}`) to fill in the data on each subsequent row.
+ * an additional option is `th_row` (alias `table_head_row` or `TableHeadRow`) which allows you to pass HTML code which will be placed between `<tr>...</tr>` in the top header row.
+ * an additional option is `searchable` which accepts a boolean value. When turned on, in conjunction with `FormField_SearchQ`, you can search the data in this table in real time via JavaScript
 * [[FormField_SearchQ|Class "FormField_SearchQ"]]
+ * only usable with `FormField_Table` where the option `'searchable' => true` has been set
 * [[FormField_TabToC|Class "FormField_TabToC"]] 
 * [[FormField_Textarea|Class "FormField_Textarea"]]
 
