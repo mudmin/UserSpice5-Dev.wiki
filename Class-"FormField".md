@@ -41,6 +41,8 @@ $myForm = new Form([
 
 Option names are always case insensitive. Thus `'isdbfield' => true` is identical to `'IsDbField' => true`.
 
+`FormField` and its children inherit from class `Element` and so all of the valid options for `Element` can also be used for the `FormField_X` classes.  See [[class Element|Class "Element"]] for more details.
+
 There are certain options which can be passed to any `FormField_X`:
 * `display_lang` or `display_token` - this is a token which will be passed to `lang()` to determine the value for the `display` option (see below)
  * EXAMPLE: `'x' => new FormField_Text([ 'display_lang' => 'LANGUAGE_TOKEN_FOR FIELD_X' ])`
