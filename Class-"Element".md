@@ -137,10 +137,14 @@ The repeating data itself is set via the `data` option (aliases are `repData`, `
     $myData = new Form([
         'x' => new FormField_Select([
             'data' => [
-                ['Option_Value' => 1, 'Option_Label' => 'Hello'],
-                ['Option_Value' => 2, 'Option_Label' => 'Good-Bye'],
+                ['id' => 1, 'Option_Label' => 'Hello'],
+                ['id' => 2, 'Option_Label' => 'Good-Bye'],
             ],
             ...
         ]),
     ])
 ```
+
+(The 'id' name could be changed to something else if you used the `IdField` option, but normally 'id' works if the data is coming from a database table.  The 'Option_Label', due to some "magic" that occurs, can be basically anything you want - it is the 2nd element in the array that will go in the label slot.)
+
+You can also set the repeating data manually by means of the `setRepData()` method.
