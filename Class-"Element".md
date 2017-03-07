@@ -148,3 +148,5 @@ The repeating data itself is set via the `data` option (aliases are `repData`, `
 (The 'id' name could be changed to something else if you used the `IdField` option, but normally 'id' works if the data is coming from a database table.  The 'Option_Label', due to some "magic" that occurs, can be basically anything you want - it is the 2nd element in the array that will go in the label slot.)
 
 You can also set the repeating data manually by means of the `setRepData()` method.
+
+You certainly do not have to understand HOW it all works, but having a rough idea of HTML elements, MACROS for search/replace, and repeating elements will help you grasp how to use the tool more effectively.
