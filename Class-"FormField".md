@@ -57,6 +57,28 @@ There are certain options which can be passed to any `FormField_X`:
 * `IsDbField` - determines whether this particular field is represented in the database (`true`) or not (`false`)
  * most FormField_X objects default this to true (except `Button`, `ButtonSubmit`, `ButtonAnchor` and `SearchQ`)
  * EXAMPLE: `'x' => new FormField_Text([ 'IsDbField' => false ])`
- * aliases include `Is_DbField` and `Is_Db_Field`
-
+ * aliases include `Is_DbField` and `Is_Db_Field` * alias is `SQL_From`
+* `PlaceHolder` - explanatory text that is in the field itself to help the user but is not actually the value of the field
+ * EXAMPLE: `'x' => new FormField_Text([ 'PlaceHolder' => 'Enter Your X Property' ])`
+ * 
+* `FieldId`
+ * alias is `Field_Id`
+* `SQLCols` - when SQL is part of the field definition, this represents the `x, y` in `SELECT x, y FROM z WHERE cond GROUP BY x ORDER BY y`
+ * alias is `SQL_Cols`
+* `SQLFrom` - when SQL is part of the field definition, this option sets the `z` portion
+ * alias is `SQL_From`
+* `SQLWhere` - when SQL is part of the field definition, this option sets the `(cond)` portion
+ * alias is `SQL_Where`
+* `SQLGroup` - when SQL is part of the field definition, this option sets the `x` (in `GROUP BY x`) portion
+ * alias is `SQL_Group`
+* `SQLOrder` - when SQL is part of the field definition, this option sets the `y` (in `ORDER BY y`) portion
+ * alias is `SQL_Order`
+* `SQLBindVals` - when SQL is part of the field definition and placeholders (such as `?` or `:val`) are used then this value sets the bind variables - it should be an array
+ * alias is `SQL_BindVals`
+* `PageItems` - when paginating this option sets how many items appear within a single page of items
+ * alias is `Page_Items`
+* `PageVarName` - when paginating this option sets the variable name (in `$_GET['...']`) which is used to hold what page we are on. This is necessary to specify when more than 1 paginated list is in use on the same form.
+ * aliases are `PageVar_Name`, `Page_VarName`, and `Page_Var_Name`
+* `Extra`
+* 
 
