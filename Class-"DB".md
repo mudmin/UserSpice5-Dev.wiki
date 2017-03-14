@@ -26,10 +26,7 @@ The following methods are available:
  * a shortcut to simple `"SELECT * FROM single-table ...` types of queries
  * Function Arguments:
     * `$table` is the name of the table and is required
-    * `$where` can be either a string (in which case it is inserted directly into the SQL verbatim) or an array of 3 elements (in which case the elements correspond to  
-    `[0=>'a', 1=>'!=', 2=>578]`  
-    to create the SQL WHERE condition  
-    `a != 578`)
+    * `$where` has different ways to specify it. See below.
     * `$orderBy` is an array of field names (or, technically, strings which evaluate to SQL values appropriate to use in the `ORDER BY ...` clause context)
     * `$bindvals` is an array of values which will be bound to the query through any `:val` or `?` placeholders
  * Return value: always an object of class `DB`
@@ -140,3 +137,16 @@ The following methods are available:
     `// now I can use the ID auto-generated in my code`  
 * `DB::getQueryCount()`
  * Return the number of queries we have made against the database during this session (as we loaded this page)
+
+
+Whenever the `$where` argument is passed it can be defined in any of 3 ways:
+1. it can be a string (in which case it is inserted directly into the SQL verbatim and the corresponding $bindvals must be used to bind values to placeholders) 
+2. it can be an array of 3 elements (in which case the elements correspond to  
+    `[0=>'a', 1=>'!=', 2=>578]`  
+    to create the SQL WHERE condition  
+    `a != 578`, or, more exactly, `a != ?` with a bind value of 578.)
+3. it can be an array of n elements representing multiple conditions
+    * This array: `['a' => 2]`
+    creates this SQL WHERE condition: `a = 2` (using bound values)
+    * This array: `['a' => ['>=', 5]]`
+    creates this SQL WHERE condition: `a >= 5` (using bound values)
